@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Inventory System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f1f1f, #2c3e50);
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #2ecc71;
+            transform: scale(1.05);
+        }
+
+        .delete-btn {
+            background: #c0392b;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #e74c3c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.4);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #34495e;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .total-box {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Smart Inventory Control System</header>
+
+<div class="container">
+
+    <h2>Add Product</h2>
+
+    <input type="text" id="name" placeholder="Product Name">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <input type="number" id="price" placeholder="Price">
+    <button class="add-btn" onclick="addProduct()">Add Product</button>
+
+    <h2>Product List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="productTable"></tbody>
+    </table>
+
+    <div class="total-box">
+        Total Stock Value: ₹ <span id="grandTotal">0</span>
+    </div>
+
+</div>
+
+<script>
+
+    let products = [];
+
+    function addProduct() {
+
+        let name = document.getElementById("name").value;
+        let quantity = parseInt(document.getElementById("quantity").value);
+        let price = parseFloat(document.getElementById("price").value);
+
+        if (!name || !quantity || !price) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        let product = { name, quantity, price };
+        products.push(product);
+
+        displayProducts();
+
+        document.getElementById("name").value = "";
+        document.getElementById("quantity").value = "";
+        document.getElementById("price").value = "";
+    }
+
+    function displayProducts() {
+
+        let table = document.getElementById("productTable");
+        table.innerHTML = "";
+
+        let grandTotal = 0;
+
+        products.forEach((product, index) => {
+
+            let total = product.quantity * product.price;
+            grandTotal += total;
+
+            table.innerHTML += `
+                <tr>
+                    <td>${product.name}</td>
+                    <td>${product.quantity}</td>
+                    <td>₹ ${product.price}</td>
+                    <td>₹ ${total}</td>
+                    <td><button class="delete-btn" onclick="deleteProduct(${index})">Delete</button></td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("grandTotal").innerText = grandTotal;
+    }
+
+    function deleteProduct(index) {
+        products.splice(index, 1);
+        displayProducts();
+    }
+
+</script>
+
+</body>
+</html>
